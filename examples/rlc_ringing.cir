@@ -1,0 +1,8 @@
+Series RLC step response, underdamped: f_d = 4.96 kHz, alpha = 2500 1/s
+V1 in 0 pulse(0 5 0.1m 1u 1u 2m 4m)
+R1 in a 5
+L1 a out 1m
+C1 out 0 1u
+.tran 1u 2.5m
+.save v(in) v(out) i(l1)
+.end

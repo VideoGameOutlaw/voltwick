@@ -1,0 +1,20 @@
+Five-stage CMOS ring oscillator
+.param cl=50f
+VDD vdd 0 5
+.subckt inv in out vdd
+M1 out in 0 0 nm w=2u l=1u
+M2 out in vdd vdd pm w=5u l=1u
+C1 out 0 {cl}
+.ends
+X1 n1 n2 vdd inv
+X2 n2 n3 vdd inv
+X3 n3 n4 vdd inv
+X4 n4 n5 vdd inv
+X5 n5 n1 vdd inv
+.model nm nmos vto=0.8 kp=100u lambda=0.01
+.model pm pmos vto=-0.8 kp=40u lambda=0.01
+* Start from an unbalanced state; the ring has no stable operating point to rest in.
+.ic v(n1)=5 v(n2)=0 v(n3)=5 v(n4)=0 v(n5)=0
+.tran 0.05n 15n uic
+.save v(n1) v(n2) v(n3)
+.end

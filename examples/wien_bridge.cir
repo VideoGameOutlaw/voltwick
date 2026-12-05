@@ -1,0 +1,15 @@
+Wien-bridge oscillator, f0 = 1 / (2 pi R C) = 1591.5 Hz
+.include opamp.lib
+.param r=10k c=10n
+XU1 p n out opamp gain=1e5 vsat=5
+* Positive feedback: series RC to the + input, parallel RC to ground
+R1 out a {r}
+C1 a p {c} ic=0.1
+R2 p 0 {r}
+C2 p 0 {c}
+* Negative feedback sets the gain to 1 + Rf/Rg = 3.2
+RF out n 22k
+RG n 0 10k
+.tran 2u 12m 0 5u uic
+.save v(out) v(p)
+.end

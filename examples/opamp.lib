@@ -1,0 +1,12 @@
+* Behavioural op-amp: transconductance stage, diode clamps to the rails, unity buffer.
+.subckt opamp inp inn out params: gain=1e5 vsat=12
+G1 0 x inp inn 1m
+R1 x 0 {gain/1m}
+C1 x 0 {1/(2*pi*1meg*gain/1m)}
+D1 x p dclamp
+D2 n x dclamp
+VP p 0 {vsat}
+VN 0 n {vsat}
+E1 out 0 x 0 1
+.ends
+.model dclamp d is=1e-15 n=1

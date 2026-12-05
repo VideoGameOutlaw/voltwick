@@ -1,0 +1,7 @@
+RC low-pass filter: step response and Bode plot, tau = 1 ms, fc = 159 Hz
+V1 in 0 pulse(0 1 0.5m 1u 1u 4m 8m) ac 1
+R1 in out 1k
+C1 out 0 1u
+.tran 20u 8m
+.ac dec 20 1 100k
+.end

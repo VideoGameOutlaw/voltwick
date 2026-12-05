@@ -1,0 +1,10 @@
+CMOS inverter transfer curve, level-1 MOSFETs
+VDD vdd 0 3.3
+VIN in 0 0
+M1 out in 0 0 nm w=4u l=1u
+M2 out in vdd vdd pm w=6u l=1u
+.model nm nmos vto=0.6 kp=120u lambda=0.02
+.model pm pmos vto=-0.7 kp=40u lambda=0.02
+.dc VIN 0 3.3 0.01
+.save v(in) v(out) i(vdd)
+.end

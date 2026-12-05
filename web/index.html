@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voltwick: SPICE-style circuit simulation in pure Python</title>
+<meta name="description" content="Results computed by the Voltwick circuit simulator, replayed with waveform plots, Bode plots and convergence logs.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Voltwick</h1>
+  <p>A SPICE-style circuit simulator in pure Python. Every curve here was computed by the real simulator ahead of time and is replayed in your browser.</p>
+</header>
+<main>
+  <nav aria-label="Example circuits">
+    <label for="example">Circuit</label>
+    <select id="example"></select>
+  </nav>
+  <p id="summary" class="summary"></p>
+  <div class="grid">
+    <section class="netlist-box" aria-labelledby="netlist-h">
+      <h2 id="netlist-h">Netlist</h2>
+      <pre id="netlist" class="netlist"></pre>
+    </section>
+    <section class="results" aria-labelledby="results-h">
+      <h2 id="results-h">Results</h2>
+      <div id="tabs" role="tablist" aria-label="Analyses"></div>
+      <div id="panel"></div>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>Drag across a plot to zoom; double-click or press Reset to zoom out. Click to place cursors A and B.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

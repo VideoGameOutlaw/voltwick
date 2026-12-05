@@ -1,0 +1,15 @@
+Common-emitter amplifier with divider bias and emitter bypass
+VCC vcc 0 12
+VS sig 0 dc 0 ac 1 sin(0 10m 1k)
+CIN sig b 10u
+R1 vcc b 47k
+R2 b 0 10k
+RC vcc c 2.2k
+RE e 0 470
+CE e 0 100u
+Q1 c b e qn
+.model qn npn is=1e-15 bf=100 vaf=100 cje=8p cjc=3p tf=0.4n
+.op
+.ac dec 20 10 100meg
+.tran 10u 3m
+.end

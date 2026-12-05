@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voltwick"
+version = "0.1.0"
+description = "A SPICE-style analog circuit simulator in pure Python: MNA, Newton-Raphson, sparse LU, transient, AC and DC sweeps"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "VideoGameOutlaw" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.13"]
+
+[project.scripts]
+voltwick = "voltwick.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+voltwick = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741", "B905", "UP046", "UP047"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/voltwick"]
+mypy_path = "src"
+strict = true
