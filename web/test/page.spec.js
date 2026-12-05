@@ -45,6 +45,7 @@ test("cursors report values and zoom changes the view", async ({ page }) => {
   await page.goto("/index.html");
   await page.getByLabel("Circuit", { exact: true }).selectOption({ label: "RLC ringing" });
   const canvas = page.getByRole("img", { name: "Voltages vs time" });
+  await canvas.scrollIntoViewIfNeeded();
   const box = await canvas.boundingBox();
   await page.mouse.click(box.x + box.width * 0.4, box.y + box.height / 2);
   await page.mouse.click(box.x + box.width * 0.6, box.y + box.height / 2);
